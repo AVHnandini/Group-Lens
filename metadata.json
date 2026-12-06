@@ -1,0 +1,6 @@
+{
+  "name": "GroupLens",
+  "description": "See Everything. Find Anything. Discover PDFs, images, videos, documents, and links shared in authorized WhatsApp group exports by the member who sent them.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

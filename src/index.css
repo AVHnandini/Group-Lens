@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-royal: #2675E8;
+  --color-navy: #123B75;
+  --color-sky: #65B5FF;
+  --color-canvas: #F4F8FF;
+  --color-surface: #FFFFFF;
+  --color-soft-blue: #DCEBFF;
+  --color-ink: #172B4D;
+  --color-ink-muted: #52647B;
+}
+
+@layer base {
+  html {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    color: #172B4D;
+    background-color: #F4F8FF;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2675E8;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive Brand Typography Scale (Manrope) */
+.gl-hero-title {
+  font-size: clamp(2.5rem, 4.8vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.gl-section-title {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.gl-feature-title {
+  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.gl-body-copy {
+  font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+  line-height: 1.65;
+}
+
+/* Subtle architectural grid background utility */
+.gl-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(38, 117, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 117, 232, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.gl-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(101, 181, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(101, 181, 255, 0.07) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+@keyframes gl-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: gl-marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom subtle horizontal scrollbar hiding for showcase strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
